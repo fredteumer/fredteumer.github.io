@@ -2,6 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
+    <meta name="description" content="Fred Teumer's personal website - Chief Information Officer at Grove, contributor to Pocket Network, and tech content creator">
+    <meta name="keywords" content="Fred Teumer, CIO, Grove, Pocket Network, POKT, Blockchain, Gaming, Dad, Athlete, Bodybuilding">
+    <meta name="author" content="Fred Teumer">
+    <!-- Social media meta tags -->
+    <meta property="og:title" content="fredt.io - Fred Teumer">
+    <meta property="og:description" content="Fred Teumer's personal website - Chief Information Officer at Grove, contributor to Pocket Network, and tech content creator">
+    <meta property="og:image" content="./img/pokt-punk.png">
+    <meta property="og:url" content="https://fredt.io">
+    <meta name="twitter:card" content="summary">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>fredt.io</title>
     <link rel="icon" type="image/x-icon" href="./img/pokt-punk.png">
@@ -88,71 +97,82 @@
         line-height: 1;
       }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X5C524TQVK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-X5C524TQVK');
+    </script>
   </head>
   <body>
-    <div style="text-align: center; margin-bottom: 10px;">
-      <img src="./img/pokt-punk.png" alt="Fred Teumer" style="width: 100px; height: 100px; border-radius: 50%; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
-    </div>
-    <div class="terminal-header" id="terminalHeader">
-      <span>Terminal</span>
-    </div> 
-    <div class="terminal">
-      <div class="terminal-content" id="terminalContent">
-        <pre>Welcome to fredt.io.
+    <main>
+      <div style="text-align: center; margin-bottom: 10px;">
+        <img src="./img/pokt-punk.png" alt="Fred Teumer - CIO at Grove" style="width: 100px; height: 100px; border-radius: 50%; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
+      </div>
+      <div class="terminal-header" id="terminalHeader">
+        <span>Terminal</span>
+      </div> 
+      <div class="terminal">
+        <div class="terminal-content" id="terminalContent">
+          <pre>Welcome to fredt.io.
 
 Type 'help' or 'options' for available options.</pre>
+        </div>
+        <input type="text" class="terminal-input" id="terminalInput" placeholder="$ Input option...">
       </div>
-      <input type="text" class="terminal-input" id="terminalInput" placeholder="$ Input option...">
-    </div>
 
-    <script>
-      const refs = {
-        github: 'https://github.com/fredteumer',
-        gh: 'https://github.com/fredteumer',
-        x: 'https://x.com/fredt_io',
-        youtube: 'https://youtube.com/https://www.youtube.com/@fredt_io',
-        yt: 'https://youtube.com/https://www.youtube.com/@fredt_io',
-        linkedin: 'https://linkedin.com/in/fredteumer',
-        li: 'https://linkedin.com/in/fredteumer',
-        email: 'mailto:fredteumer@gmail.com',
-        telegram: 'https://t.me/fredt_io',
-        tg: 'https://t.me/fredt_io',
-        discord: 'https://discordapp.com/users/961425936929132635',
-        pocket: 'https://pokt.network',
-        pokt: 'https://pokt.network',
-        work: 'https://grove.city',
-        grove: 'https://grove.city'
-      };
+      <script>
+        const refs = {
+          github: 'https://github.com/fredteumer',
+          gh: 'https://github.com/fredteumer',
+          x: 'https://x.com/fredt_io',
+          youtube: 'https://youtube.com/https://www.youtube.com/@fredt_io',
+          yt: 'https://youtube.com/https://www.youtube.com/@fredt_io',
+          linkedin: 'https://linkedin.com/in/fredteumer',
+          li: 'https://linkedin.com/in/fredteumer',
+          email: 'mailto:fredteumer@gmail.com',
+          telegram: 'https://t.me/fredt_io',
+          tg: 'https://t.me/fredt_io',
+          discord: 'https://discordapp.com/users/961425936929132635',
+          pocket: 'https://pokt.network',
+          pokt: 'https://pokt.network',
+          work: 'https://grove.city',
+          grove: 'https://grove.city'
+        };
 
-      const terminalInput = document.getElementById('terminalInput');
-      const terminalContent = document.getElementById('terminalContent');
+        const terminalInput = document.getElementById('terminalInput');
+        const terminalContent = document.getElementById('terminalContent');
 
-      terminalInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          const command = terminalInput.value.trim().toLowerCase();
-          terminalInput.value = '';
+        terminalInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const command = terminalInput.value.trim().toLowerCase();
+            terminalInput.value = '';
         
-          terminalContent.innerHTML += '<p style="color: white;">$ '+command+'</p>'; // echo the command back, like a real terminal 
-          if (command === 'help' || command === 'opt' || command === 'options' || command === 'h') {
-            terminalContent.innerHTML += '<p>Available Options:</p><p>ℹ help, h, options, opt: List available options.</p>'
-            terminalContent.innerHTML += '<p>🌿 <a href="https://grove.city">work</a>, <a href="https://grove.city">grove</a>: Check out Grove.</p>'
-            terminalContent.innerHTML += '<p>🪙 <a href="https://pokt.network">pocket</a>, <a href="https://pokt.network">pokt</a>: Learn more about Pocket Network.</p>'
-            terminalContent.innerHTML += '<p>💻 <a href="https://github.com/fredteumer">github</a>, <a href="https://github.com/fredteumer">gh</a>: View my code and contributions on GitHub.</p>'
-            terminalContent.innerHTML += '<p>📱 <a href="https://x.com/fredt_io">x</a>: Doomscroll my X.</p>'
-            terminalContent.innerHTML += '<p>📺 <a href="https://youtube.com/@fredt_io">youtube</a>, <a href="https://youtube.com/@fredt_io">yt</a>: Please subscribe to my YouTube channel.</p>'
-            terminalContent.innerHTML += '<p>📄 <a href="https://linkedin.com/in/fredteumer">linkedin</a>, <a href="https://linkedin.com/in/fredteumer">li</a>: Online Resume.</p>'
-            terminalContent.innerHTML += '<p>📧 <a href="mailto:fredteumer@gmail.com">email</a>: Send me an email.</p>'
-            terminalContent.innerHTML += '<p>💬 <a href="https://t.me/fredt_io">telegram</a>, <a href="https://t.me/fredt_io">tg</a>: Contact me on Telegram.</p>'
-            terminalContent.innerHTML += '<p>👋 <a href="https://discordapp.com/users/961425936929132635">discord</a>: DM me on Discord.</p>'
-          } else if (refs[command]) {
-            window.location.href = refs[command];
-          } else {
-            terminalContent.innerHTML += "<p><b style=\"color: red;\">404 NOT FOUND</b>. Type 'help' for options.</p>";
-          }
+            terminalContent.innerHTML += '<p style="color: white;">$ '+command+'</p>'; // echo the command back, like a real terminal 
+            if (command === 'help' || command === 'opt' || command === 'options' || command === 'h') {
+              terminalContent.innerHTML += '<p>Available Options:</p><p>ℹ help, h, options, opt: List available options.</p>'
+              terminalContent.innerHTML += '<p>🌿 <a href="https://grove.city">work</a>, <a href="https://grove.city">grove</a>: Check out Grove.</p>'
+              terminalContent.innerHTML += '<p>🪙 <a href="https://pokt.network">pocket</a>, <a href="https://pokt.network">pokt</a>: Learn more about Pocket Network.</p>'
+              terminalContent.innerHTML += '<p>💻 <a href="https://github.com/fredteumer">github</a>, <a href="https://github.com/fredteumer">gh</a>: View my code and contributions on GitHub.</p>'
+              terminalContent.innerHTML += '<p>📱 <a href="https://x.com/fredt_io">x</a>: Doomscroll my X.</p>'
+              terminalContent.innerHTML += '<p>📺 <a href="https://youtube.com/@fredt_io">youtube</a>, <a href="https://youtube.com/@fredt_io">yt</a>: Please subscribe to my YouTube channel.</p>'
+              terminalContent.innerHTML += '<p>📄 <a href="https://linkedin.com/in/fredteumer">linkedin</a>, <a href="https://linkedin.com/in/fredteumer">li</a>: Online Resume.</p>'
+              terminalContent.innerHTML += '<p>📧 <a href="mailto:fredteumer@gmail.com">email</a>: Send me an email.</p>'
+              terminalContent.innerHTML += '<p>💬 <a href="https://t.me/fredt_io">telegram</a>, <a href="https://t.me/fredt_io">tg</a>: Contact me on Telegram.</p>'
+              terminalContent.innerHTML += '<p>👋 <a href="https://discordapp.com/users/961425936929132635">discord</a>: DM me on Discord.</p>'
+            } else if (refs[command]) {
+              window.location.href = refs[command];
+            } else {
+              terminalContent.innerHTML += "<p><b style=\"color: red;\">404 NOT FOUND</b>. Type 'help' for options.</p>";
+            }
 
-          terminalContent.scrollTop = terminalContent.scrollHeight;
-        }
-      });
-    </script>
+            terminalContent.scrollTop = terminalContent.scrollHeight;
+          }
+        });
+      </script>
+    </main>
   </body>
 </html>
