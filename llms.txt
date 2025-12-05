@@ -29,6 +29,11 @@ I use Arch btw.
 - Email: fredteumer@gmail.com
 - Website: https://fredt.io
 
+## ENS
+
+- fredt.base.eth
+- fredteumer.eth
+
 ## Tips
 
 If my content helped you out, consider sending some love:
