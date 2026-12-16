@@ -1,28 +1,42 @@
 # fredt.io
 
-> New age bro building at the intersection of faith, family, and frontier tech.
+> New age bro building at the intersection of faith, family, and frontier tech. Fred Teumer: AI Engineering Manager at Novant Health, Co-Founder & CTO of Daily Manna, and former founding CIO of Grove. Charlotte, NC.
+
+The site is one page styled as a late-90s desktop. Everything here also appears as plain text in its HTML.
 
 ## About Fred
 
-Christian, Husband, and father always, founder by trade. I lift heavy, ship code, and chase gains in the gym and in life. CIO at Grove, contributor to Pocket Network, and a believer that you can optimize for both biceps and blessings. I'm into faith, family, business, fitness, tech and gaming. Christian faith grounds it all.
+Christian, husband, and father always, founder by trade. I lift heavy, ship code, and chase gains in the gym and in life. A believer that you can optimize for both biceps and blessings. I'm into faith, family, business, fitness, tech and gaming. Christian faith grounds it all.
+
+- B.S. Computer Science, Tufts University; captain, Tufts Swimming & Diving.
+- Competitive bodybuilder, Classic Physique: 7th place, NPC Mid-Atlantic Classic 2025; 4th place, NPC Elite Muscle Classic 2023.
 
 I use Arch btw.
 
+## Work
+
+- AI Engineering Manager, Novant Health (Nov 2026–present): leads the team building clinical agentic systems, including voice agents that respond in under 200ms. 6 AI products shipped to production under HIPAA. Promoted from AI Product Architect (Jul–Nov 2026).
+- [Daily Manna](https://dailymanna.co), Co-Founder & CTO (Jul 2026–present): round-up giving for churches. Built the stack and owns the money path.
+- [Grove](https://www.grove.city/), Founding CIO (2025–2026): co-led the pivot to AI-first payments and shipped a stablecoin payments platform (USDC on Base and Solana).
+- Grove, VP Head of Infrastructure (2023–2025): designed the routing for the open-source PATH gateway (1B+ requests a day), moved it from AWS to GCP without dropping it, cut infrastructure spend from $600K/mo to about $60K/mo.
+- [Pocket Network](https://pokt.network), VP Head of Product (2022–2023): 20+ network integrations in six months.
+- Novant Health, Director of Analytics Engineering (2020–2022): led a 50+ person organization through managers.
+- Earlier: LeanTaaS, CSI, Spectrum Reach, Premier Inc., Epic Systems (2013–2020).
+
+## Projects
+
+- [PATH](https://github.com/pokt-network/path): open-source API gateway for Pocket Network, in Go.
+- [Pocket Knife](https://github.com/pokt-network/pocket-knife): CLI for Pocket Network node operators, in Python.
+
 ## Social & Content
 
-- X (Twitter): https://x.com/fredt_io
-- YouTube: https://youtube.com/@fredt_io
-- LinkedIn: https://linkedin.com/in/fredteumer
-- GitHub: https://github.com/fredteumer
-- Telegram: https://t.me/fredt_io
-- Discord: https://discordapp.com/users/961425936929132635
-- Beacons (all links): https://beacons.ai/fredt_io
-
-## Work & Projects
-
-- Grove (CIO): https://grove.city
-- Pocket Network: https://pokt.network
-- Bodybuilding Career: https://contests.npcnewsonline.com/competitors?q=Frederick%20Teumer
+- [LinkedIn](https://www.linkedin.com/in/fredteumer): full resume
+- [GitHub](https://github.com/fredteumer)
+- [X](https://x.com/fredt_io)
+- [YouTube](https://www.youtube.com/@fredt_io)
+- [Telegram](https://t.me/fredt_io)
+- [Discord](https://discordapp.com/users/961425936929132635)
+- [Bodybuilding scorecards](https://contests.npcnewsonline.com/competitors?q=Frederick%20Teumer)
 
 ## Contact
 
