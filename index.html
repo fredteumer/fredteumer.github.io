@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fred Teumer · fredt.io</title>
   <meta name="description" content="Fred Teumer: AI Engineering Manager at Novant Health, Co-Founder &amp; CTO of Daily Manna, former founding CIO of Grove and head of infrastructure at Pocket Network. Founder, lifter, gamer, Arch user.">
@@ -62,167 +62,214 @@
   }
   </script>
 
-    <style>
-      body {
-        background: url('./img/mobo-background.jpg') no-repeat center center fixed; background-size: cover;
-        font-family: monospace;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        flex-direction: column;
-      }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Comic+Neue:wght@400;700&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="/css/retro.css">
 
-      .terminal {
-        background-color: black;
-        color: green;
-        width: 80%;
-        max-width: 600px;
-        height: 500px;
-        margin: 0 auto;
-        border-bottom-left-radius: 5px;
-        border-bottom-right-radius: 5px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-        display: flex;
-        flex-direction: column;
-        overflow-y: auto;
-        position: relative;
-        font-size: 12px;
-        overflow-x: hidden;
-        z-index: 0;
-        padding: 10px;
-      }
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
 
-      .terminal-header {
-        background-color: #DDD;
-        color: black;
-        font-weight: bold;
-        font-family: Verdana, Geneva, sans-serif;
-        height: 25px;
-        width: 80%;
-        max-width: 600px;
-        margin: 0 auto;
-        border-top-left-radius: 5px;
-        border-top-right-radius: 5px;
-        display: flex;
-        align-items: center;
-        padding: 0 10px;
-        font-size: 14px;
-        position: relative;
-        box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
-        z-index: 1;
-      }
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X5C524TQVK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-X5C524TQVK');
+  </script>
+</head>
+<body>
+  <!-- the room: a three.js first-person scene drawn behind everything -->
+  <canvas id="room" aria-hidden="true"></canvas>
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div id="room-tip" class="room-tip" hidden></div>
 
-      .terminal-content {
-        flex-grow: 1;
-        overflow-y: auto;
-      }
+  <main id="desktop" class="desktop">
+    <h1 class="sr-only">Fred Teumer · fredt.io</h1>
 
-      .terminal-input {
-        color: white;
-        background: none;
-        border: none;
-        width: 100%;
-        outline: none;
-        font-size: 22px;
-        font-family: monospace;
-      }
+    <!-- desktop icons -->
+    <nav class="icons" aria-label="Desktop">
+      <button class="icon" data-open="terminal"><span class="glyph">🖥️</span><span>terminal.exe</span></button>
+      <button class="icon" data-open="homepage"><span class="glyph">🌐</span><span>fred's_homepage.htm</span></button>
+      <button class="icon" data-open="xp"><span class="glyph">📜</span><span>work_xp.txt</span></button>
+      <button class="icon" data-open="avatar"><span class="glyph">🕶️</span><span>me.gif</span></button>
+      <button class="icon" data-open="gains"><span class="glyph">💪</span><span>gains.bmp</span></button>
+      <button class="icon" data-open="midi"><span class="glyph">🎵</span><span>fredt_theme.mid</span></button>
+      <button class="icon" data-open="links"><span class="glyph">🔗</span><span>links.url</span></button>
+      <button class="icon" id="mailIcon"><span class="glyph">📧</span><span>email.eml</span></button>
+    </nav>
 
-      a {
-        color: lightblue;
-        text-decoration: underline;
-      }
-
-      a:hover {
-        text-decoration: underline;
-      }
-
-      p {
-        margin-top: 0;      
-        margin-bottom: 5px;
-        line-height: 1;
-      }
-    </style>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-X5C524TQVK"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-X5C524TQVK');
-    </script>
-  </head>
-  <body>
-    <div style="text-align: center; margin-bottom: 10px;">
-      <img src="./img/pokt-punk.png" alt="Fred Teumer - CIO at Grove" style="width: 100px; height: 100px; border-radius: 50%; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);">
-    </div>
-    <div class="terminal-header" id="terminalHeader">
-      <span>Terminal</span>
-    </div> 
-    <div class="terminal">
-      <div class="terminal-content" id="terminalContent">
-        <pre>Welcome to fredt.io.
-
-Type 'help' or 'options' for available options.</pre>
+    <!-- terminal -->
+    <section class="win" id="win-terminal" data-win="terminal" aria-label="Terminal" style="--x:max(130px, 50vw - 380px);--y:8vh;--w:560px;">
+      <header class="titlebar"><span class="title">🖥️ C:\FREDT\terminal.exe</span><span class="ctrls"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body terminal" id="terminal">
+        <div class="term-out" id="termOut" aria-live="polite">
+<pre class="ascii">  __              _ _     _
+ / _|_ __ ___  __| | |_  (_) ___
+| |_| '__/ _ \/ _` | __| | |/ _ \
+|  _| | |  __/ (_| | |_ _| | (_) |
+|_| |_|  \___|\__,_|\__(_)_|\___/</pre>
+<p>Welcome to fredt.io. Est. 1999 (spiritually).</p>
+<p>Type <b>help</b> for commands. Links open in a new tab.</p>
+        </div>
+        <label class="term-line"><span class="prompt">fred@fredt.io:~$</span><input id="termIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></label>
       </div>
-      <input type="text" class="terminal-input" id="terminalInput" placeholder="$ Input option...">
+    </section>
+
+    <!-- avatar -->
+    <section class="win win-avatar" id="win-avatar" data-win="avatar" aria-label="Avatar" style="--x:130px;--y:calc(100vh - 330px);--w:210px;">
+      <header class="titlebar"><span class="title">🕶️ me.gif</span><span class="ctrls"><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body">
+        <img src="/img/pokt-punk.png" alt="Fred's pixel avatar: bald, 3D glasses, slight grin" width="180" height="180" draggable="false">
+        <p class="caption">this is me.<br>i use arch btw.</p>
+      </div>
+    </section>
+
+    <!-- geocities homepage -->
+    <section class="win win-home" id="win-homepage" data-win="homepage" aria-label="Fred's homepage" style="--x:calc(100vw - 470px);--y:5vh;--w:440px;">
+      <header class="titlebar"><span class="title">🌐 Fred Navigator 3.0 · fred's_homepage.htm</span><span class="ctrls"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body geo">
+        <div class="marquee" aria-hidden="true"><span>★ WELCOME 2 FRED'S CORNER OF THE INFORMATION SUPERHIGHWAY ★ NOW WITH 100% MORE AGENTS ★ SIGN MY GUESTBOOK ★ NO CARDIO WAS DONE IN THE MAKING OF THIS SITE ★</span></div>
+        <h2 class="rainbow">Fred Teumer</h2>
+        <p class="tag">founder · engineering leader · lifter · gamer · husband &amp; dad</p>
+        <div class="construction" aria-hidden="true"><span>🚧 UNDER CONSTRUCTION SINCE 1999 🚧</span></div>
+        <h3>~ about me ~</h3>
+        <p class="faith"><span class="cross" aria-hidden="true">&#x271D;&#xFE0E;</span> Faith and family first.</p>
+        <p>I build systems that have to stay up. Today I run AI engineering at <b>Novant Health</b>, where my team builds clinical agentic systems, voice agents included. On the side I co-founded <b>Daily Manna</b>, round-up giving for churches.</p>
+        <p>Before that I ran infrastructure at Grove and Pocket Network, where we shipped an agent-first payment processor using stablecoins and built a gateway that served billions of requests a day.</p>
+        <p>I lift heavy, love to game, and ship code (I use Arch btw).</p>
+        <h3>~ games i play ~</h3>
+        <div class="banner bw" role="img" aria-label="Fan banner: StarCraft: Brood War">
+          <span class="bw-stars" aria-hidden="true"></span>
+          <span class="bw-title">STARCRAFT<small>BROOD WAR</small></span>
+          <span class="bw-tag">gg no re · 4 life</span>
+        </div>
+        <div class="banner wow" role="img" aria-label="Fan banner: World of Warcraft">
+          <span class="wow-title">World of Warcraft</span>
+          <span class="wow-tag">/played: classified</span>
+        </div>
+        <div class="buttons88" aria-label="Badges">
+          <span class="b88 b-bw">BROOD<br>WAR</span>
+          <span class="b88 b-wow">WoW<br>VET</span>
+          <span class="b88 b-dnd">D&amp;D<br>NERD</span>
+          <span class="b88 b-arch">ARCH<br>BTW</span>
+          <span class="b88 b-iron">NO<br>CARDIO</span>
+        </div>
+        <div class="dice">
+          <button type="button" class="d20" id="d20" aria-label="Roll a d20"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 93,27 93,73 50,97 7,73 7,27" fill="#b3122e" stroke="#000" stroke-width="4"/><polygon points="50,22 80,70 20,70" fill="#d8203f" stroke="#ffd9a0" stroke-width="2"/><path d="M50 3 50 22M93 27 80 70M7 27 20 70M50 97 80 70M50 97 20 70M93 73 80 70M7 73 20 70M93 27 50 22M7 27 50 22" stroke="#ffd9a0" stroke-width="2"/><text id="d20n" x="50" y="60" text-anchor="middle" font-size="22" font-family="Press Start 2P, monospace" fill="#fff">20</text></svg></button>
+          <p id="d20msg" class="small" aria-live="polite">roll for initiative (click the d20)</p>
+        </div>
+        <hr class="rainbow-hr">
+        <p class="center">You are visitor <span class="counter" id="counter">000001</span> from this browser!</p>
+        <p class="center small">Best viewed in Netscape Navigator 4.0 at 800×600 · Made with Notepad</p>
+        <nav class="webring" aria-label="Webring">
+          <a href="https://github.com/fredteumer" data-nav="github">&laquo; prev</a>
+          <span>⛓ the fredt webring ⛓</span>
+          <a href="https://www.grove.city/" data-nav="grove">next &raquo;</a>
+        </nav>
+        <p class="center"><a href="mailto:fredteumer@gmail.com">📬 sign my guestbook (it's email)</a></p>
+        <p class="center small sdg">✝ Soli Deo Gloria</p>
+      </div>
+    </section>
+
+    <!-- work history -->
+    <section class="win win-xp" id="win-xp" data-win="xp" aria-label="Work history" style="--x:calc(100vw - 520px);--y:48vh;--w:470px;" data-closed>
+      <header class="titlebar"><span class="title">📜 work_xp.txt · Notepad</span><span class="ctrls"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body notepad">
+        <h2>Work history</h2>
+        <h3>Now</h3>
+        <ul>
+          <li><b>AI Engineering Manager</b>, Novant Health · Nov 2026–now. I lead the team building clinical agentic systems, including voice agents that answer in under 200ms. 6 AI products shipped to production under HIPAA.</li>
+          <li><b>Co-Founder &amp; CTO</b>, <a href="https://dailymanna.co" data-nav="manna">Daily Manna</a> · Jul 2026–now. Round-up giving for churches. I built the stack and own the money path.</li>
+        </ul>
+        <h3>Pocket Network → Grove · 2022–2026</h3>
+        <ul>
+          <li><b>Founding CIO</b>, <a href="https://www.grove.city/" data-nav="grove">Grove</a> · 2025–26. Co-led the pivot to AI-first payments and shipped a stablecoin payments platform (USDC on Base and Solana) from zero.</li>
+          <li><b>VP, Head of Infrastructure</b>, Grove · 2023–25. Designed the routing behind <a href="https://github.com/pokt-network/path" data-nav="path">PATH</a>, the open-source gateway serving 1B+ requests a day. Moved it from AWS to GCP without dropping it and cut spend from $600K/mo to ~$60K/mo.</li>
+          <li><b>VP, Head of Product</b>, Pocket Network · 2022–23. 20+ network integrations in six months.</li>
+        </ul>
+        <h3>Before that</h3>
+        <ul>
+          <li><b>Director, Analytics Engineering</b>, Novant Health · 2020–22. Led a 50+ person org through managers.</li>
+          <li>LeanTaaS · CSI · Spectrum Reach · Premier Inc. · Epic Systems (2013–2020)</li>
+        </ul>
+        <p>B.S. Computer Science, Tufts University · captain, Tufts Swimming &amp; Diving</p>
+        <p class="small">Full resume: <a href="https://www.linkedin.com/in/fredteumer" data-nav="linkedin">LinkedIn</a></p>
+      </div>
+    </section>
+
+    <!-- gains -->
+    <section class="win win-gains" id="win-gains" data-win="gains" aria-label="Bodybuilding" style="--x:70vw;--y:62vh;--w:300px;" data-closed>
+      <header class="titlebar"><span class="title">💪 gains.bmp · Paint</span><span class="ctrls"><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body gains">
+        <p class="trophy" aria-hidden="true">🏆</p>
+        <p><b>7th place, Classic Physique</b><br>NPC Mid-Atlantic Classic, 2025</p>
+        <p><b>4th place, Classic Physique</b><br>NPC Elite Muscle Classic, 2023</p>
+        <p class="small">No cardio was done in the making of this site.</p>
+        <p><a href="https://contests.npcnewsonline.com/competitors?q=Frederick%20Teumer" data-nav="bodybuilding">see the scorecards &raquo;</a></p>
+      </div>
+    </section>
+
+    <!-- midi player -->
+    <section class="win win-midi" id="win-midi" data-win="midi" aria-label="Music player" style="--x:6vw;--y:8vh;--w:260px;" data-closed>
+      <header class="titlebar"><span class="title">🎵 fredt_theme.mid</span><span class="ctrls"><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body midi">
+        <div class="lcd"><span id="midiState">■ STOPPED</span><span id="midiTime">00:00</span></div>
+        <div class="midi-btns"><button id="midiPlay">▶ play</button><button id="midiStop">■ stop</button></div>
+        <p class="small">Veni, Veni, Emmanuel, as a dungeon theme. Volume warning: it's a 90s homepage.</p>
+      </div>
+    </section>
+
+    <!-- links -->
+    <section class="win win-links" id="win-links" data-win="links" aria-label="Links" style="--x:44vw;--y:14vh;--w:320px;" data-closed>
+      <header class="titlebar"><span class="title">🔗 links.url · Favorites</span><span class="ctrls"><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="body">
+        <ul class="linklist" id="linklist">
+          <li><a href="https://github.com/fredteumer" data-nav="github">💻 GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/fredteumer" data-nav="linkedin">📄 LinkedIn</a></li>
+          <li><a href="https://x.com/fredt_io" data-nav="x">📱 X</a></li>
+          <li><a href="https://www.youtube.com/@fredt_io" data-nav="youtube">📺 YouTube</a></li>
+          <li><a href="https://dailymanna.co" data-nav="manna">🍞 Daily Manna</a></li>
+          <li><a href="https://pokt.network" data-nav="pocket">🪙 Pocket Network</a></li>
+          <li><a href="https://www.grove.city/" data-nav="grove">🌿 Grove</a></li>
+          <li><a href="https://contests.npcnewsonline.com/competitors?q=Frederick%20Teumer" data-nav="bodybuilding">💪 Bodybuilding</a></li>
+          <li><a href="https://t.me/fredt_io" data-nav="telegram">💬 Telegram</a></li>
+          <li><a href="https://discordapp.com/users/961425936929132635" data-nav="discord">👋 Discord</a></li>
+          <li><a href="mailto:fredteumer@gmail.com">📧 Email</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- taskbar -->
+  <footer class="taskbar">
+    <button class="start" id="startBtn" aria-haspopup="true" aria-expanded="false"><img src="/img/pokt-punk.png" alt="" width="18" height="18">fredt</button>
+    <div class="start-menu" id="startMenu" hidden>
+      <div class="start-side" aria-hidden="true">fredt<b>98</b></div>
+      <ul>
+        <li><button data-open="terminal">🖥️ Terminal</button></li>
+        <li><button data-open="homepage">🌐 Homepage</button></li>
+        <li><button data-open="xp">📜 Work history</button></li>
+        <li><button data-open="gains">💪 Gains</button></li>
+        <li><button data-open="midi">🎵 Theme song</button></li>
+        <li><button data-open="links">🔗 Links</button></li>
+        <li><button id="toggleRoom">🌀 Toggle the room</button></li>
+      </ul>
     </div>
+    <div class="tasks" id="tasks"></div>
+    <div class="tray"><span title="drag the background to look around">👀 drag to look</span><span id="clock">12:00 PM</span></div>
+  </footer>
 
-    <script>
-      const refs = {
-        github: 'https://github.com/fredteumer',
-        gh: 'https://github.com/fredteumer',
-        x: 'https://x.com/fredt_io',
-        youtube: 'https://www.youtube.com/@fredt_io',
-        yt: 'https://www.youtube.com/@fredt_io',
-        linkedin: 'https://linkedin.com/in/fredteumer',
-        li: 'https://linkedin.com/in/fredteumer',
-        email: 'mailto:fredteumer@gmail.com',
-        telegram: 'https://t.me/fredt_io',
-        tg: 'https://t.me/fredt_io',
-        discord: 'https://discordapp.com/users/961425936929132635',
-        pocket: 'https://pokt.network',
-        pokt: 'https://pokt.network',
-        work: 'https://grove.city',
-        grove: 'https://grove.city',
-        bb: 'https://contests.npcnewsonline.com/competitors?q=Frederick%20Teumer',
-        bodybuilding: 'https://contests.npcnewsonline.com/competitors?q=Frederick%20Teumer',
-        beacons: 'https://beacons.ai/fredt_io'
-      };
+  <template id="navTpl">
+    <section class="win win-nav" aria-label="Browser">
+      <header class="titlebar"><span class="title"></span><span class="ctrls"><button data-act="close" aria-label="Close">×</button></span></header>
+      <div class="navbar"><button class="popout">⇱ POP OUT</button><span class="addr"></span></div>
+      <div class="body navbody"></div>
+    </section>
+  </template>
 
-      const terminalInput = document.getElementById('terminalInput');
-      const terminalContent = document.getElementById('terminalContent');
-
-      terminalInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          const command = terminalInput.value.trim().toLowerCase();
-          terminalInput.value = '';
-        
-          terminalContent.innerHTML += '<p style="color: white;">$ '+command+'</p>'; // echo the command back, like a real terminal 
-          if (command === 'help' || command === 'opt' || command === 'options' || command === 'h') {
-            terminalContent.innerHTML += '<p>Available Options:</p><p>ℹ help, h, options, opt: List available options.</p>'
-            terminalContent.innerHTML += '<p>🌿 <a href="https://grove.city">work</a>, <a href="https://grove.city">grove</a>: Check out Grove.</p>'
-            terminalContent.innerHTML += '<p>🪙 <a href="https://pokt.network">pocket</a>, <a href="https://pokt.network">pokt</a>: Learn more about Pocket Network.</p>'
-            terminalContent.innerHTML += '<p>💻 <a href="https://github.com/fredteumer">github</a>, <a href="https://github.com/fredteumer">gh</a>: View my code and contributions on GitHub.</p>'
-            terminalContent.innerHTML += '<p>📱 <a href="https://x.com/fredt_io">x</a>: Doomscroll my X.</p>'
-            terminalContent.innerHTML += '<p>📺 <a href="https://youtube.com/@fredt_io">youtube</a>, <a href="https://youtube.com/@fredt_io">yt</a>: Please subscribe to my YouTube channel.</p>'
-            terminalContent.innerHTML += '<p>📄 <a href="https://linkedin.com/in/fredteumer">linkedin</a>, <a href="https://linkedin.com/in/fredteumer">li</a>: Online Resume.</p>'
-            terminalContent.innerHTML += '<p>📧 <a href="mailto:fredteumer@gmail.com">email</a>: Send me an email.</p>'
-            terminalContent.innerHTML += '<p>💬 <a href="https://t.me/fredt_io">telegram</a>, <a href="https://t.me/fredt_io">tg</a>: Contact me on Telegram.</p>'
-            terminalContent.innerHTML += '<p>👋 <a href="https://discordapp.com/users/961425936929132635">discord</a>: DM me on Discord.</p>'
-            terminalContent.innerHTML += '<p>💪 <a href="https://contests.npcnewsonline.com/competitors?q=frederick+teumer">bodybuilding</a>, <a href="https://contests.npcnewsonline.com/competitors?q=frederick+teumer">bb</a>: See my bodybuilding career.</p>'
-            terminalContent.innerHTML += '<p>🔗 <a href="https://beacons.ai/fredt_io">beacons</a>: All my links in one place.</p>'
-          } else if (refs[command]) {
-            window.location.href = refs[command];
-          } else {
-            terminalContent.innerHTML += "<p><b style=\"color: red;\">404 NOT FOUND</b>. Type 'help' for options.</p>";
-          }
-
-          terminalContent.scrollTop = terminalContent.scrollHeight;
-        }
-      });
-    </script>
-  </body>
+  <script type="module" src="/js/main.js"></script>
+</body>
 </html>
