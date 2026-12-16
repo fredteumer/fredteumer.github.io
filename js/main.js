@@ -5,8 +5,8 @@ const LINKS = {
   linkedin:     { url: 'https://www.linkedin.com/in/fredteumer', label: 'LinkedIn', icon: '📄', blurb: 'The suit-and-tie version of work_xp.txt.', aliases: ['li', 'resume', 'cv'] },
   x:            { url: 'https://x.com/fredt_io', label: 'X', icon: '📱', blurb: 'Doomscroll my posts.', aliases: ['twitter'] },
   youtube:      { url: 'https://www.youtube.com/@fredt_io', label: 'YouTube', icon: '📺', blurb: 'Please like and subscribe. It is 1999 and also 2026.', aliases: ['yt'] },
-  manna:        { url: 'https://dailymanna.co', label: 'Daily Manna', icon: '🍞', blurb: 'Round-up giving for churches. I am co-founder and CTO.', aliases: ['dailymanna', 'daily-manna'], frame: true },
-  pocket:       { url: 'https://pokt.network', label: 'Pocket Network', icon: '🪙', blurb: 'The decentralized network where I ran product, then infrastructure, and designed the routing behind its PATH gateway.', aliases: ['pokt'], frame: true },
+  manna:        { url: 'https://dailymanna.co', label: 'Daily Manna', icon: '🍞', blurb: 'Round-up giving for churches. I am co-founder and CTO.', aliases: ['dailymanna', 'daily-manna'] },
+  pocket:       { url: 'https://pokt.network', label: 'Pocket Network', icon: '🪙', blurb: 'The decentralized network where I ran product, then infrastructure, and designed the routing behind its PATH gateway.', aliases: ['pokt'] },
   grove:        { url: 'https://www.grove.city/', label: 'Grove', icon: '🌿', blurb: 'Where I was founding CIO and ran infrastructure. Pocket became Grove in 2023.', aliases: [] },
   // not in the links list: the PATH repo, linked from work_xp.txt
   path:         { url: 'https://github.com/pokt-network/path', label: 'PATH', icon: '🛣️', blurb: 'The open-source gateway I designed the routing for. 1B+ requests a day.', aliases: [], hidden: true },
@@ -66,7 +66,7 @@ function wireWin(win) {
   $$('.ctrls button', win).forEach(b => b.addEventListener('click', e => {
     e.stopPropagation();
     if (b.dataset.act === 'close') {
-      if (win.classList.contains('win-nav')) win.remove(); else win.setAttribute('data-closed', '');
+      win.setAttribute('data-closed', '');
     } else win.setAttribute('data-min', '');
     win.classList.remove('active');
     syncTasks();
@@ -107,53 +107,12 @@ $('#mailIcon').addEventListener('click', () => {
 
 $$('[data-open]').forEach(b => b.addEventListener('click', () => { openWin(b.dataset.open); closeStart(); }));
 
-/* ---------------- in-page browser ("Fred Navigator") ---------------- */
-let navCount = 0;
-function navigate(key) {
-  const link = LINKS[key];
-  if (!link) return;
-  if (link.url.startsWith('mailto:')) { location.href = link.url; return; }
-  const existing = $(`.win-nav[data-link="${key}"]`);
-  if (existing) { openWin(existing); return; }
-  const win = $('#navTpl').content.firstElementChild.cloneNode(true);
-  win.dataset.link = key;
-  win.dataset.win = 'nav-' + key;
-  const off = (navCount++ % 6) * 26;
-  win.style.cssText = `--x:${18 + off / 10}vw;--y:${12 + off / 10}vh;--w:560px;`;
-  $('.title', win).textContent = `🌐 Fred Navigator 3.0 · ${link.label}`;
-  $('.addr', win).textContent = link.url;
-  const body = $('.navbody', win);
-  if (link.frame) {
-    const f = document.createElement('iframe');
-    f.src = link.url; f.title = link.label; f.loading = 'lazy';
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms');
-    body.append(f);
-  } else {
-    // Most big sites refuse to be framed (X-Frame-Options), so show a period-correct preview card.
-    body.innerHTML = `<div class="card"><div class="big">${link.icon}</div><h3>${link.label}</h3>
-      <p>${link.blurb}</p><p class="note">${new URL(link.url).hostname} won't load inside another site,<br>so it gets its own window.</p>
-      <button type="button">⇱ POP IT OUT</button></div>`;
-    $('.card button', body).onclick = () => popOut(key);
-  }
-  $('.popout', win).onclick = () => popOut(key);
-  $('#desktop').append(win);
-  wireWin(win);
-  openWin(win);
-}
-
-function popOut(key) {
-  const { url } = LINKS[key];
-  const w = Math.min(1000, screen.availWidth - 80), h = Math.min(760, screen.availHeight - 80);
-  const left = screenX + (outerWidth - w) / 2, top = screenY + (outerHeight - h) / 2;
-  const pop = window.open(url, 'fredt_' + key, `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
-  if (pop) pop.opener = null; else window.open(url, '_blank', 'noopener');
-}
-
+/* ---------------- links: every link opens in a new tab ---------------- */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-nav]');
-  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || mobile.matches) return;
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
-  navigate(a.dataset.nav);
+  openTab(a.dataset.nav);
 });
 
 /* ---------------- terminal ---------------- */
@@ -180,7 +139,6 @@ const COMMANDS = {
     typeOut([
       '<b>links</b> (open in a new tab):',
       Object.entries(LINKS).filter(([, v]) => !v.hidden).map(([k, v]) => `${v.icon} ${k}${v.aliases.length ? ' <i>(' + v.aliases.join(', ') + ')</i>' : ''}`).join('<br>'),
-      '<b>view &lt;link&gt;</b>  open it in Fred Navigator, here on the desktop',
       '<b>whoami</b> · <b>xp</b> · <b>links</b> · <b>roll 2d6</b> · <b>neofetch</b> · <b>gains</b> · <b>music</b> · <b>room</b> · <b>clear</b>',
     ]);
   },
@@ -226,9 +184,8 @@ function run(raw) {
   print(`<span class="echo">$ ${esc(raw.trim())}</span>`);
   if (!cmd) return;
   const [head, ...rest] = cmd.split(/\s+/);
-  if ((head === 'view' || head === 'open') && rest.length) {
-    const key = ALIAS[rest[0]];
-    if (key) { navigate(key); print(`opened ${esc(LINKS[key].label)} in Fred Navigator`, 'ok'); }
+  if (head === 'open' && rest.length) {
+    if (ALIAS[rest[0]]) openTab(ALIAS[rest[0]]);
     else print(`<b>404 NOT FOUND</b>: no link called "${esc(rest[0])}". Type help.`, 'err');
   } else if (COMMANDS[head]) COMMANDS[head](rest);
   else if (ALIAS[cmd]) openTab(ALIAS[cmd]);
@@ -407,7 +364,7 @@ async function startRoom() {
   if (room || document.body.classList.contains('no-room')) return;
   try {
     const mod = await import('./room.js');
-    room = mod.createRoom($('#room'), { open: openWin, navigate, tip: $('#room-tip'), music });
+    room = mod.createRoom($('#room'), { open: openWin, navigate: openTab, tip: $('#room-tip'), music });
   } catch (err) {
     console.warn('room failed, falling back to wallpaper', err);
     document.body.classList.add('no-room');
